@@ -53,13 +53,19 @@ Use this tree to pick the right agent team topology for your task.
   "hooks": {
     "TaskCompleted": [
       {
-        "command": "bash -c 'cd $PROJECT_DIR && npm test'",
-        "on_failure": "block"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/quality-gate.sh"
+          }
+        ]
       }
     ]
   }
 }
 ```
+
+Blocking comes from the script exiting with code 2 -- there is no `on_failure` config option.
 
 ## Decision factors
 
@@ -74,7 +80,7 @@ High-risk changes (security, data migrations, core architecture) benefit from in
 
 ## Common combinations
 
-These combinations are examples of **topology composition** -- chaining or nesting primitives. See [Composing Topologies](composing-topologies.md) for full recipes with spawn prompts.
+These combinations are examples of **topology composition** -- chaining primitives as sequential phases run by the lead. See [Composing Topologies](composing-topologies.md) for full recipes with spawn prompts.
 
 | Scenario | Primary | Overlay |
 |---|---|---|

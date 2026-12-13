@@ -52,13 +52,19 @@ Tasks that are too large lead to context exhaustion. Tasks that are too small cr
   "hooks": {
     "TaskCompleted": [
       {
-        "command": "bash -c 'cd $PROJECT_DIR && npm test && npm run lint'",
-        "on_failure": "block"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm test && npm run lint"
+          }
+        ]
       }
     ]
   }
 }
 ```
+
+The hook blocks by exiting with code 2; there is no `on_failure` config option. Stderr from the hook is fed back to the agent.
 
 **TeammateIdle** -- triggers action when a teammate stops working:
 - Run a final test suite
