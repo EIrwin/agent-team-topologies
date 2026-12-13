@@ -50,7 +50,7 @@ nav_order: 1
 | [Task Queue](topologies/task-queue/) | Many small independent tasks | High |
 
 {: .important }
-> **Topologies are primitives, not monoliths.** Any teammate slot can itself become a topology -- a reviewer in Feature Pod can spawn a Review Board, an explorer can fan out sub-explorers. See [Composing Topologies](docs/composing-topologies.md) for recipes.
+> **Topologies are primitives, not monoliths.** Compose them by chaining lead-run phases -- Feature Pod delivers, then the lead spawns a Review Board; Explorers synthesize, then the lead spawns Competing Hypotheses. See [Composing Topologies](docs/composing-topologies.md) for recipes.
 
 ---
 
@@ -61,7 +61,7 @@ nav_order: 1
 | [Getting Started](docs/getting-started.md) | Enable agent teams, install configs, run your first topology |
 | [Mental Model](docs/mental-model.md) | Teams vs subagents, core concepts, selection heuristics |
 | [Decision Tree](docs/decision-tree.md) | Expanded flowchart for picking the right topology |
-| [Composing Topologies](docs/composing-topologies.md) | Recipes for chaining, nesting, and combining patterns |
+| [Composing Topologies](docs/composing-topologies.md) | Recipes for chaining, overlaying, and combining patterns |
 | [Anti-Patterns](docs/anti-patterns.md) | 8 things NOT to do with agent teams |
 | [Cost Guide](docs/cost-guide.md) | Token economics by topology, cost reduction strategies |
 | [Best Practices](docs/best-practices.md) | Operational guidance for running agent teams |

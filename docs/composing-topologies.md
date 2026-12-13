@@ -7,19 +7,18 @@ has_toc: true
 
 # Composing Topologies
 
-Topologies are primitives, not monoliths. Any teammate slot in a topology is just a Claude Code instance -- and that instance can itself run any pattern. Quality-Gated showed this first as an explicit overlay, but the principle is general: you can chain topologies in sequence (pipeline), nest them inside each other, or combine both.
+Topologies are primitives, not monoliths. Quality-Gated showed composition first as an explicit overlay, and the principle is general: you can chain topologies in sequence (pipeline) or run several team shapes side by side under one lead. One platform constraint shapes all of it: **Claude Code teammates cannot spawn teammates**, so every spawn -- including each phase's team -- is made by the lead.
 
 ## The principle
 
-Every teammate "slot" in a topology -- explorer, reviewer, worker, investigator -- is a Claude Code instance with its own context window. That instance can fan out sub-explorers, spawn a review board, or gate its own work with hooks. Composition happens naturally because topologies describe **team shapes**, not rigid configurations.
+The lead is the only spawner: it creates every teammate and gates work with hooks. Composition works because topologies describe **team shapes**, not rigid configurations -- but the composition is always coordinated by the lead, never by a teammate.
 
-Three composition patterns:
+Two supported composition patterns:
 
-1. **Nesting** -- a teammate slot runs its own topology internally (Feature Pod reviewer spawns a Review Board)
-2. **Pipelining** -- one topology's output feeds the next topology's input (Explorers → Hypotheses)
-3. **Overlaying** -- a topology layers on top of another (Quality-Gated on anything)
+1. **Pipelining** -- one topology's output feeds the next topology's input (Explorers → Hypotheses)
+2. **Overlaying** -- a topology layers on top of another (Quality-Gated on anything)
 
-The recipes below show concrete examples of each.
+A third shape, **side-by-side workstreams**, runs several team shapes at once under one lead (Recipe 3). What is not supported is **nesting** -- a teammate slot running its own topology internally: Claude Code teammates cannot spawn teammates.
 
 ---
 
@@ -117,35 +116,38 @@ End with: consensus approach, trade-offs acknowledged, implementation outline.
 
 ---
 
-## Recipe 3: Orchestrator-Only with nested sub-topologies
+## Recipe 3: Orchestrator-Only with parallel workstreams
 
-**Scenario:** Complex project where each workstream is itself a team problem.
+**Scenario:** Complex project where each workstream needs a different team shape.
 
-**Shape:** Orchestrator lead assigns workstreams → each worker is actually a lead running its own Feature Pod or Task Queue.
+**Shape:** Orchestrator lead assigns workstreams → the lead applies each workstream's team shape itself: a dashboard pod (FE/BE/QA teammates), a config queue (self-claiming workers), and a single docs teammate, all in one team.
 
 ```mermaid
 graph TD
     Lead[Orchestrator Lead<br/>Delegate Mode]
 
-    subgraph wsA["Workstream A"]
-        WA[Worker A<br/>= Feature Pod Lead]
-        WA --> FE_A[Frontend]
-        WA --> BE_A[Backend]
+    subgraph wsA["Workstream A: dashboard (pod shape)"]
+        FE_A[Frontend]
+        BE_A[Backend]
+        QA_A[QA]
     end
 
-    subgraph wsB["Workstream B"]
-        WB[Worker B<br/>= Task Queue Lead]
-        WB --> T1[Task 1]
-        WB --> T2[Task 2]
-        WB --> T3[Task 3]
+    subgraph wsB["Workstream B: config migration (queue shape)"]
+        W1[Worker 1]
+        W2[Worker 2]
+        W3[Worker 3]
     end
 
-    subgraph wsC["Workstream C"]
-        WC[Worker C<br/>= Single Agent]
+    subgraph wsC["Workstream C: docs"]
+        WC[Single Worker]
     end
 
-    Lead --> WA
-    Lead --> WB
+    Lead --> FE_A
+    Lead --> BE_A
+    Lead --> QA_A
+    Lead --> W1
+    Lead --> W2
+    Lead --> W3
     Lead --> WC
 ```
 
@@ -154,23 +156,23 @@ graph TD
 ```text
 Create an agent team for <project>. Lead coordinates only (delegate mode).
 
-Workstream A — new dashboard feature:
-Spawn a worker who runs a Feature Pod internally:
-- Sub-frontend: dashboard UI components
-- Sub-backend: dashboard API endpoints
-- Sub-QA: dashboard tests
+Workstream A — new dashboard feature (Feature Pod shape):
+- Frontend teammate: dashboard UI components
+- Backend teammate: dashboard API endpoints
+- QA teammate: dashboard tests
+First task of the workstream: define the contract, then parallelize by layer.
 
-Workstream B — migrate 30 config files:
-Spawn a worker who runs a Task Queue internally:
-- Process each config file independently
+Workstream B — migrate 30 config files (Task Queue shape):
+- Workers who self-claim one config file at a time from the task list.
 
 Workstream C — update documentation:
-Spawn a single worker (no sub-topology needed).
+- One teammate; no coordination needed.
 
-Lead synthesizes cross-workstream dependencies and resolves blockers.
+Lead decomposes every workstream into one shared task graph, keeps each
+workstream's tasks independent, and synthesizes across workstreams.
 ```
 
-**Why compose here:** The orchestrator keeps the big picture while each workstream gets the team shape that fits its work. Workstream A needs layered parallelism (Feature Pod), Workstream B needs throughput on independent items (Task Queue), and Workstream C is simple enough for a single agent.
+**Why compose here:** The orchestrator keeps the big picture while each workstream still gets the team shape that fits its work. Workstream A needs layered parallelism (Feature Pod), Workstream B needs throughput on independent items (Task Queue), and Workstream C is simple enough for a single agent. All teammates are spawned by the one lead over one shared task list -- teammates never spawn other teammates.
 
 ---
 
@@ -228,7 +230,7 @@ Implementer executes the plan; reviewer validates against it.
 {: .warning }
 > Composition adds coordination overhead. Keep it simple unless complexity is justified.
 
-- **If the inner topology would only have 1 teammate**, use a subagent instead of a full topology. A "Review Board" with one reviewer is just a reviewer.
+- **If a phase's topology would only have 1 teammate**, use a subagent instead of a full topology. A "Review Board" with one reviewer is just a reviewer.
 - **If phases don't genuinely need different team shapes**, run one topology end-to-end. Don't pipeline just because you can.
-- **Watch cost**: nested topologies multiply token burn. A Feature Pod (4 agents) nesting a Review Board (4 agents) is 8 concurrent agents. Make sure the quality gain justifies the spend.
-- **Keep nesting shallow**: one level of composition is common and manageable. Two levels (topology within a topology within a topology) is almost always unnecessary and hard to coordinate.
+- **Watch cost**: composition multiplies token burn. A Feature Pod (4 agents) followed by a Review Board (4 agents) is 8 agents over the session, and side-by-side workstreams run concurrently. Make sure the quality gain justifies the spend.
+- **No nested teams**: teammates cannot spawn teammates, so a topology cannot run inside a teammate slot. If a phase needs its own team, end the current phase and let the lead spawn the next one; if it needs a genuinely separate team, run it as its own Claude Code session and coordinate across sessions.

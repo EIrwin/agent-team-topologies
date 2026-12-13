@@ -47,14 +47,13 @@ This isolation is a feature, not a bug. It prevents context pollution and lets e
 
 ## Topologies as primitives
 
-Each topology describes a **team shape** -- not a rigid configuration. Think of them as primitive patterns that compose:
+Each topology describes a **team shape** -- not a rigid configuration. Think of them as primitive patterns that compose. Composition is led by the lead: Claude Code teammates cannot spawn teammates, so a teammate slot cannot itself run a topology.
 
-- Any **teammate slot** (explorer, reviewer, worker) is just a Claude Code instance. That instance can itself run a topology.
-- A "reviewer" in a Feature Pod can spawn a full Review Board.
-- An "explorer" can fan out its own Parallel Explorers for a deep dive.
-- Quality-Gated is the most explicit example of composition (it overlays any pattern), but the principle applies to all topologies.
+- A Feature Pod **finishes building**, and the lead spawns a Review Board as the next phase.
+- Parallel Explorers **finish mapping**, and the lead feeds their synthesis into a new Competing Hypotheses team.
+- Quality-Gated is the most explicit example of composition (it overlays any pattern via hooks), but the principle applies to all topologies.
 
-This means the 8 patterns are building blocks, not a menu of 8 choices. Real-world agent teams often chain or nest 2-3 primitives. See [Composing Topologies](composing-topologies.md) for concrete recipes.
+This means the 8 patterns are building blocks, not a menu of 8 choices. Real-world agent teams chain 2-3 primitives as sequential phases, each spawned by the lead. See [Composing Topologies](composing-topologies.md) for concrete recipes.
 
 ## Four selection heuristics
 
