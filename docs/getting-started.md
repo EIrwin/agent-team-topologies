@@ -108,6 +108,6 @@ It walks you through the [decision tree](decision-tree.md) and outputs a ready-t
 | Guide | What you'll learn |
 |-------|-------------------|
 | [Mental Model](mental-model.md) | Teams vs subagents, core concepts, selection heuristics |
-| [Composing Topologies](composing-topologies.md) | Recipes for chaining, nesting, and combining patterns |
+| [Composing Topologies](composing-topologies.md) | Recipes for chaining, overlaying, and combining patterns |
 | [Cost Guide](cost-guide.md) | Token economics by topology, cost reduction strategies |
 | [Best Practices](best-practices.md) | Operational guidance for running agent teams |

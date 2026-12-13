@@ -89,7 +89,7 @@ Keep 5-6 tasks per teammate to stay productive and reassignable. Avoid same-file
 ## Variations
 - **Full-stack variant:** Two full-stack developers split by feature area instead of layer
 - **Contract-only variant:** Lead defines the contract, then a single agent implements all layers sequentially
-- **Review-integrated variant:** After the pod delivers, the lead spawns a [Review Board](../review-board/) where each reviewer gets one layer. This nests two topologies: Feature Pod for building, Review Board for auditing. See [Composing Topologies](../../docs/composing-topologies.md#recipe-1-feature-pod--review-board)
+- **Review-integrated variant:** After the pod delivers, the lead spawns a [Review Board](../review-board/) where each reviewer gets one layer. Feature Pod builds, Review Board audits -- two phases, both spawned by the lead. See [Composing Topologies](../../docs/composing-topologies.md#recipe-1-feature-pod--review-board)
 
 ## Trade-offs
 **Pros:**

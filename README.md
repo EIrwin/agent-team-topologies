@@ -44,7 +44,7 @@ Or run `/topology` in Claude Code for an interactive chooser.
 | [Quality-Gated](topologies/quality-gated/) | Enforcing completion standards (composable) | Overlay |
 | [Task Queue](topologies/task-queue/) | Many small independent tasks | High |
 
-Topologies are primitives, not monoliths — any teammate slot can itself become a topology. See the [Composing Topologies](https://eirwin.github.io/agent-team-topologies/docs/composing-topologies.html) guide for recipes.
+Topologies are primitives, not monoliths — compose them by chaining phases under one lead. See the [Composing Topologies](https://eirwin.github.io/agent-team-topologies/docs/composing-topologies.html) guide for recipes.
 
 ---
 
@@ -55,7 +55,7 @@ All guides are on the [documentation site](https://eirwin.github.io/agent-team-t
 - [Getting Started](https://eirwin.github.io/agent-team-topologies/docs/getting-started.html) — Enable agent teams, install configs, run your first topology
 - [Mental Model](https://eirwin.github.io/agent-team-topologies/docs/mental-model.html) — Teams vs subagents, core concepts, selection heuristics
 - [Decision Tree](https://eirwin.github.io/agent-team-topologies/docs/decision-tree.html) — Expanded flowchart for picking the right topology
-- [Composing Topologies](https://eirwin.github.io/agent-team-topologies/docs/composing-topologies.html) — Recipes for chaining, nesting, and combining patterns
+- [Composing Topologies](https://eirwin.github.io/agent-team-topologies/docs/composing-topologies.html) — Recipes for chaining, overlaying, and combining patterns
 - [Anti-Patterns](https://eirwin.github.io/agent-team-topologies/docs/anti-patterns.html) — 8 things NOT to do with agent teams
 - [Cost Guide](https://eirwin.github.io/agent-team-topologies/docs/cost-guide.html) — Token economics by topology, cost reduction strategies
 - [Best Practices](https://eirwin.github.io/agent-team-topologies/docs/best-practices.html) — Operational guidance for running agent teams
